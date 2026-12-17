@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ThinkingMirror · Status & Settings</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 352px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .lang-btn {
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--teal);
+      color: #042f2e;
+    }
+    .ver-pill {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.4);
+      font-weight: 600;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .status-card {
+      background: linear-gradient(145deg, rgba(13, 148, 136, 0.16), rgba(30, 41, 59, 0.96));
+      border: 1px solid rgba(20, 184, 166, 0.42);
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-right: 5px;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+    .status-dot.warn {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+    }
+    .status-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.42;
+      margin-bottom: 8px;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+      transition: opacity 0.14s;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-teal {
+      background: #0d9488;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+    .btn-save {
+      width: 100%;
+      background: var(--accent);
+      color: #082f49;
+      padding: 8.5px;
+      font-size: 12.5px;
+    }
+    .group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+    .group-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+    }
+    label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    select,
+    input[type="text"],
+    input[type="password"],
+    input[type="number"] {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .row label {
+      margin: 0;
+      color: var(--text);
+      font-weight: 500;
+    }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      user-select: none;
+    }
+    .details-body {
+      margin-top: 8px;
+    }
+    #status {
+      margin-top: 7px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #4ade80;
+      min-height: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 id="popupBrandTitle">🪞 ThinkingMirror</h1>
+    <div class="header-right">
+      <span class="ver-pill">v0.4.0</span>
+    </div>
+  </div>
+  <div class="subtitle" id="popupSubtitle">Zero-config local mirror tracking Brain Work % × AI Offload % in real time. No API key required.</div>
+
+  <div class="status-card">
+    <div class="status-top">
+      <span><span class="status-dot" id="tabDot"></span><span id="tabStatusTitle">Checking active tab…</span></span>
+      <span id="tabTurnBadge" style="font-size:11px;color:#5eead4"></span>
+    </div>
+    <div class="status-sub" id="tabStatusDesc">Automatically shows the mirror capsule in the bottom-right corner on ChatGPT, Claude, Gemini, DeepSeek, Copilot, and more.</div>
+    <div class="btn-row">
+      <button type="button" class="btn-teal" id="activateTabBtn">⚡ Open Mirror on Tab</button>
+      <button type="button" class="btn-secondary" id="openSandboxBtn">🧪 Built-in Sandbox</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title" id="goalTitle">🎯 Learning / Task Goal Profile (G)</div>
+    <select id="roleProfile">
+      <option value="stem_course" id="optStem">STEM &amp; Technical Courses (Translation = C1 Exempt)</option>
+      <option value="language_writing_course" id="optLang">Language &amp; Academic Writing (Translation = C3 Core)</option>
+      <option value="workplace_stewardship" id="optWork">Research &amp; Workplace Stewardship (Email/Notes = C1)</option>
+    </select>
+    <div class="btn-row" style="margin-top:2px">
+      <div>
+        <label for="nudgeThreshold" id="lblTau">Engagement Cutoff τ_E (%)</label>
+        <input type="number" id="nudgeThreshold" min="15" max="85" step="0.5" style="margin-bottom:0" />
+      </div>
+      <div>
+        <label for="cooldownTurns" id="lblCooldown">Cooldown (Turns)</label>
+        <input type="number" id="cooldownTurns" min="1" max="15" style="margin-bottom:0" />
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary id="advSummary">⚙️ Optional Advanced: Bring Your Own LLM Key (BYOK)</summary>
+    <div class="details-body">
+      <div class="row">
+        <label for="llmEnabled" id="lblLlmEnabled">Enable Optional Remote LLM Scoring</label>
+        <input type="checkbox" id="llmEnabled" />
+      </div>
+      <label for="apiBaseUrl" id="lblApiBase">API Base URL (OpenAI-compatible)</label>
+      <input type="text" id="apiBaseUrl" placeholder="https://api.openai.com/v1" />
+
+      <label for="apiKey" id="lblApiKey">API Key (leave blank for local mode)</label>
+      <input type="password" id="apiKey" placeholder="sk-..." />
+
+      <label for="model" id="lblModel">Model Name</label>
+      <input type="text" id="model" placeholder="gpt-4o-mini" style="margin-bottom:2px" />
+    </div>
+  </details>
+
+  <button id="saveBtn" class="btn-save">Save Settings (Syncs Live to Open Tabs)</button>
+  <div id="status"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

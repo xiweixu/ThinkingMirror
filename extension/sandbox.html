@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThinkingMirror · Built-in Multi-Turn Interactive Sandbox</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --user-bg: #0d9488;
+      --ai-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .hdr-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
+    .lang-pill {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .lang-pill button {
+      border: none;
+      border-radius: 0;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+    }
+    .lang-pill button.active {
+      background: #0d9488;
+      color: #ffffff;
+    }
+    .sample-bar {
+      max-width: 900px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: #0d9488; }
+    button.primary {
+      background: #0d9488;
+      color: #fff;
+      border-color: #0d9488;
+    }
+    button.danger {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 14px auto;
+      padding: 14px 20px 130px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hint-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.58;
+    }
+    .trail-status {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 13px;
+      display: none;
+    }
+    .trail-status.visible { display: block; }
+    .msg {
+      max-width: 82%;
+      padding: 11px 15px;
+      border-radius: 14px;
+      line-height: 1.58;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-bg);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--ai-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .composer {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+    input[type="text"] {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="sbBrand">🪞 ThinkingMirror · Multi-Turn Interactive Sandbox</div>
+    <div class="hdr-right">
+      <span class="badge" id="sbBadge">✓ Extension Active · Watch the bottom-right mirror capsule evolve</span>
+    </div>
+  </header>
+
+  <div class="sample-bar">
+    <button id="btnSlip25" class="danger">▶ Trail A: Slip Below 25% (63% Green → 33% Amber → 21% Red + Nudge → 16%)</button>
+    <button id="btnRecovery" class="primary">▶ Trail B: Nudge → Recovery (13% Red → 43% Amber → 70% → 80% Green)</button>
+    <button id="btnCollab">① Guided Collaboration (88% Green · Quiet)</button>
+    <button id="btnC1">② C1 Exempt Translation (Zero Nudge)</button>
+    <button id="btnOffload">③ Homework Shortcut ("help me to do my homework, don't ask me" → 13% Red + Nudge)</button>
+    <button id="btnClear">Clear Chat</button>
+  </div>
+
+  <main id="chatList">
+    <div class="hint-box" id="sbHint">
+      👋 <strong>How to test</strong>: Click <strong>Trail A</strong> or <strong>Trail B</strong> above (or type freely below) and watch the <strong>bottom-right <code>ThinkingMirror</code> capsule</strong> update both <code>Brain %</code> (Green &gt; 50%, Amber 26–50%, Red ≤ 25%) and <code>AI Load %</code> turn by turn. Click the capsule anytime to open Screen 2 ("Inside the Mirror").
+    </div>
+    <div id="trailStatus" class="trail-status"></div>
+  </main>
+
+  <footer>
+    <div class="composer">
+      <input id="chatInput" type="text" placeholder="Type any prompt (e.g., help me to do my homework, don't ask me) and press Enter…" />
+      <button id="sendBtn" class="primary">Send</button>
+    </div>
+  </footer>
+
+  <script src="sandbox.js"></script>
+  <script src="content.js"></script>
+</body>
+</html>

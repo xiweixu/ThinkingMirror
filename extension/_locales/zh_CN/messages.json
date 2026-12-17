@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "ThinkingMirror (思镜) — AI 协作双维认知之镜",
+    "description": "Extension display name in Simplified Chinese"
+  },
+  "extDesc": {
+    "message": "轻量级、非侵入式 AI 协作反思镜面助手：本地实时评估「主动认知参与度 × 认知卸载度」并结合动态语境门控（C1/C2/C3）。",
+    "description": "Extension description in Simplified Chinese"
+  },
+  "actionTitle": {
+    "message": "ThinkingMirror (思镜) · 状态与设置",
+    "description": "Toolbar button tooltip in Simplified Chinese"
+  }
+}

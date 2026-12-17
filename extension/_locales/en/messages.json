@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "ThinkingMirror — Reflective AI Learning Companion",
+    "description": "Extension display name"
+  },
+  "extDesc": {
+    "message": "Non-intrusive reflective mirror for AI-assisted learning: tracks Brain Work % × AI Offload % locally with dynamic task-load gating (C1/C2/C3) and optional gentle prompts.",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "ThinkingMirror · Status & Settings",
+    "description": "Toolbar button tooltip"
+  }
+}
