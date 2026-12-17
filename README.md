@@ -16,26 +16,18 @@ ThinkingMirror runs locally inside web AI chatbots using an isolated Shadow DOM 
 
 No build step is required.
 
-### Option 1 — Download Release ZIP (Recommended)
-1. Download **`thinkmirror-chrome-extension-v0.4.0.zip`** from the [Latest Release](https://github.com/xiweixu/ThinkingMirror/releases/latest/download/thinkmirror-chrome-extension-v0.4.0.zip).
-2. Unzip the downloaded file to a folder on your computer.
-3. Open `chrome://extensions` in Google Chrome and enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the unzipped folder containing `manifest.json`.
-5. Open any supported AI chatbot tab (e.g., ChatGPT, Claude, or Gemini)—ThinkingMirror attaches automatically in the bottom-right corner.
-
-### Option 2 — Load Directly from Source
-```bash
-git clone https://github.com/xiweixu/ThinkingMirror.git
-```
-Then open `chrome://extensions`, turn **Developer mode** ON, click **Load unpacked**, and select the `ThinkingMirror/extension` folder.
+1. Download this repository ZIP (or the packaged `thinkmirror-chrome-extension-v0.4.0.zip` from **Releases** when viewing on GitHub) and unzip it.
+2. Open `chrome://extensions` in Google Chrome and enable **Developer mode** (top-right toggle).
+3. Click **Load unpacked** and select the **`extension/`** directory (or the unzipped release folder containing `manifest.json`).
+4. Open any supported AI chatbot tab (e.g., ChatGPT, Claude, or Gemini)—ThinkingMirror attaches automatically in the bottom-right corner.
 
 ## Repository Structure
-- `extension/manifest.json` — Chrome Manifest V3 configuration
-- `extension/engine.js` — Local rule-based ICAP × CLT scoring engine and goal-relative profiles
-- `extension/content.js` — Isolated Shadow DOM corner capsule and detail card UI
-- `extension/background.js` — Local storage coordination and optional user-configured endpoint handler
-- `extension/popup.html`, `extension/popup.js` — Extension toolbar settings & status popup
-- `extension/sandbox.html`, `extension/sandbox.js` — Interactive extension sandbox preview
-- `extension/_locales/` — English (`en`) and Simplified Chinese (`zh_CN`) localization bundles
-- `PRIVACY.md` — Local-first data handling and permission disclosures
-- `LICENSE` — MIT License
+- [`extension/manifest.json`](./extension/manifest.json) — Chrome Manifest V3 configuration
+- [`extension/engine.js`](./extension/engine.js) — Local rule-based ICAP × CLT scoring engine and goal-relative profiles
+- [`extension/content.js`](./extension/content.js) — Isolated Shadow DOM corner capsule and detail card UI
+- [`extension/background.js`](./extension/background.js) — Local storage coordination and optional user-configured endpoint handler
+- [`extension/popup.html`](./extension/popup.html), [`extension/popup.js`](./extension/popup.js) — Extension toolbar settings & status popup
+- [`extension/sandbox.html`](./extension/sandbox.html), [`extension/sandbox.js`](./extension/sandbox.js) — Interactive extension sandbox preview
+- [`extension/_locales/`](./extension/_locales/) — English (`en`) and Simplified Chinese (`zh_CN`) localization bundles
+- [`PRIVACY.md`](./PRIVACY.md) — Local-first data handling and permission disclosures
+- [`LICENSE`](./LICENSE) — MIT License
