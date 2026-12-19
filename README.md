@@ -29,7 +29,7 @@ No build step or external API key is required.
 3. Click **Load unpacked** and select the **`extension/`** directory (the folder containing `manifest.json`—do **not** select the parent repo folder).
 4. Pin ThinkingMirror from the Chrome extensions puzzle menu for quick access.
 
-## 60-Second Test Without Any Account Login (`Built-in Sandbox`)
+## After Installing: 60-Second Offline Sandbox (No ChatGPT/Claude Login Needed)
 
 1. After loading the extension in Chrome, click the **ThinkingMirror** toolbar icon in Chrome's top-right toolbar.
 2. Click **`🧪 Built-in Sandbox`** to launch the interactive sandbox (`chrome-extension://.../sandbox.html`). *(Note: opening `extension/sandbox.html` inside GitHub's file viewer only shows HTML source code; if you prefer opening it without loading the extension, download the ZIP and open the unzipped `extension/sandbox.html` directly in Chrome.)*
