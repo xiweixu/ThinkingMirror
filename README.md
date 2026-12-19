@@ -26,14 +26,14 @@ No build step or external API key is required.
 
 1. Download this repository ZIP (or `thinkmirror-chrome-extension-v0.4.0.zip` from **Releases** when viewing on GitHub) and unzip it.
 2. Open `chrome://extensions` in Google Chrome and turn **Developer mode** (top-right toggle) **ON**.
-3. Click **Load unpacked** and select the **`extension/`** directory (or the unzipped release folder containing `manifest.json`).
+3. Click **Load unpacked** and select the **`extension/`** directory (the folder containing `manifest.json`—do **not** select the parent repo folder).
 4. Pin ThinkingMirror from the Chrome extensions puzzle menu for quick access.
 
 ## 60-Second Test Without Any Account Login (`Built-in Sandbox`)
 
-1. After loading the extension, click the **ThinkingMirror** toolbar icon in Chrome.
-2. Click **`🧪 Built-in Sandbox`** to open the offline multi-turn interactive sandbox ([`extension/sandbox.html`](./extension/sandbox.html)).
-3. Try the built-in multi-turn conversation presets or type your own prompts to inspect live capsule percentages, goal-profile switching (`G_STEM` vs. `G_LANG`), optional reflection starters, and `Mute Nudges`—all completely offline.
+1. After loading the extension in Chrome, click the **ThinkingMirror** toolbar icon in Chrome's top-right toolbar.
+2. Click **`🧪 Built-in Sandbox`** to launch the interactive sandbox (`chrome-extension://.../sandbox.html`). *(Note: opening `extension/sandbox.html` inside GitHub's file viewer only shows HTML source code; if you prefer opening it without loading the extension, download the ZIP and open the unzipped `extension/sandbox.html` directly in Chrome.)*
+3. Try **Trail A**, **Trail B** (`13% Red → 43% Amber → 70% → 80% Green`), or **③ Homework Shortcut**, or type your own prompts to inspect live capsule percentages, optional reflection starters, and `Mute Nudges` offline.
 4. Or open ChatGPT, Claude, Gemini, or DeepSeek directly—ThinkingMirror attaches automatically in the bottom-right corner.
 
 ## Repository Structure
@@ -42,7 +42,7 @@ No build step or external API key is required.
 - [`extension/content.js`](./extension/content.js) — Isolated Shadow DOM corner capsule and detail card UI
 - [`extension/background.js`](./extension/background.js) — Local storage coordination and optional user-configured endpoint handler
 - [`extension/popup.html`](./extension/popup.html), [`extension/popup.js`](./extension/popup.js) — Extension toolbar settings & status popup
-- [`extension/sandbox.html`](./extension/sandbox.html), [`extension/sandbox.js`](./extension/sandbox.js) — Offline interactive sandbox for instant evaluation
+- `extension/sandbox.html`, `extension/sandbox.js` — Offline interactive sandbox launched from the extension popup
 - [`extension/_locales/`](./extension/_locales/) — English (`en`) and Simplified Chinese (`zh_CN`) localization bundles
 - [`assets/`](./assets/) — Slowed interactive trajectory demo (`demo.gif`, `demo.mp4`)
 - [`PRIVACY.md`](./PRIVACY.md) — Local-first data handling and permission disclosures

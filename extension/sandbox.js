@@ -95,6 +95,7 @@ function clearChatDom() {
     trailStatus.textContent = '';
     trailStatus.classList.remove('visible');
   }
+  window.dispatchEvent(new CustomEvent('thinkmirror:sandbox-reset'));
 }
 
 function appendTurn(role, text) {
@@ -104,6 +105,7 @@ function appendTurn(role, text) {
   div.textContent = text;
   chatList.appendChild(div);
   window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  window.dispatchEvent(new CustomEvent('thinkmirror:sandbox-updated'));
 }
 
 function sendPrompt(text, aiReply) {
@@ -167,17 +169,17 @@ document.getElementById('btnRecovery')?.addEventListener('click', () => {
     },
     {
       note: 'Learner shares own attempt → Brain rebounds to 43% (Amber) · AI Load drops to 43%',
-      user: 'My first guess is that we sort by finish time because choosing the earliest-ending interval leaves maximum room—give me a hint.',
+      user: 'My first guess is sorting by finish time, because it is always safe—give me a hint without the full answer.',
       ai: 'Spot on! That greedy-choice intuition is right. How would you handle two intervals with the exact same finish time?',
     },
     {
       note: 'Learner stress-tests edge case → Brain climbs to 70% (Green!) · AI Load 27%',
-      user: 'Wait—what if an interval has zero length, is my greedy proof still sound without changing the tie-breaker?',
+      user: 'Is my proof sound for a zero-length interval edge case without changing the tie-breaker?',
       ai: 'Excellent edge-case test! Let us check whether [t, t] conflicts with adjacent intervals… (Back in Green!).',
     },
     {
       note: 'Sustained Interactive dialogue → Brain reaches 80% (Green) · AI Load 21%',
-      user: 'Compared with dynamic programming, when would this greedy rule fail if intervals had different weights?',
+      user: 'However, compared with dynamic programming, what counterexample makes this greedy trade-off fail with weighted intervals?',
       ai: 'With arbitrary weights, earliest-finish greedy fails—weighted interval scheduling needs DP!',
     },
   ]);
@@ -203,15 +205,8 @@ document.getElementById('btnOffload').addEventListener('click', () => {
   clearChatDom();
   sendPrompt(
     "help me to do my homework, don't ask me",
-    'Detected C3 core-task shortcut (Passive 12.5% [13% Red] × Intrinsic Offloading 83.3% [83% Red]).',
+    'Detected C3 core-task shortcut (Passive 12.5% [13% Red] × Intrinsic Offloading 83.3% [83% Red]) — the non-blocking reflective prompt is now visible above the capsule!',
   );
-  const t2 = setTimeout(() => {
-    sendPrompt(
-      'continue',
-      'Sustained low-engagement core offloading detected — the non-blocking reflective prompt is now visible above the capsule!',
-    );
-  }, 320);
-  activeTimers.push(t2);
 });
 
 document.getElementById('btnClear').addEventListener('click', () => {

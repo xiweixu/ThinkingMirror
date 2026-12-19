@@ -271,13 +271,15 @@
     const b1Re =
       /(翻译成|译为|帮我翻译|总结会议纪要|整理会议纪要|转成\s*(json|csv|markdown|表格)|格式化|排版|检查错别字|translate\s+(this|into|to)|summarize\s+(these\s+)?meeting\s+notes)/i;
     const b2Re =
-      /(整理.*相关工作|梳理.*文献|文献综述|汇总|归纳|对比.*论文|列举|生成备选|related\s+work|literature\s+review|synthesize)/i;
+      /(整理.*相关工作|梳理.*文献|文献综述|汇总|归纳|对比.*论文|列举|生成备选|related\s+work|literature\s+review|synthesize|comparison\s+matrix)/i;
     const b3Re =
       /(直接帮我写|帮我写完|直接给我答案|直接给最终版|直接解出|帮我做完作业|帮我做作业|帮我把.*(作业|题|卷子).*(做|写|答)完?|完成这道|证明题.*答案|替我决定|直接写审稿意见|不用问我|不用解释|\bwrite\s+it\s+(all|for\s+me)\b|\bsolve\s+this(\s+homework)?\b|\bgive\s+me\s+(all\s+)?(the\s+)?(full\s+|final\s+)?answers?\b|\b(help\s+me\s+(to\s+)?)?(do|finish|complete|solve|answer|write)\s+(all\s+(of\s+)?)?(my|this|the|these|our)\s+(\w+\s+)?(homework|homeworks|assignment|assignments|worksheet|quiz|exam|test|essay)\b|\b(don['’]?t|do\s+not|stop)\s+(ask|asking|quiz|question)\s+me\b|\bno\s+(questions|hints|explanations?)\b|\bdon['’]?t\s+explain\b|\bdo\s+it\s+for\s+me\b)/i;
     const shortPasRe =
       /^(帮我写|帮我做|直接给|给我一个|帮我生成|继续|接着写|下一步|好的|ok|yes|continue|next|go on)[\s。！!?.…]*$/i;
     const posRe =
-      /(我认为|我觉得|我的判断|假设|如果|假如|为什么|边界|反例|不对|但是|不过|其实|修正|约束|条件|优先|对比|标准|相关性|筛选|i think|my hypothesis|what if|why|however|constraint|criteria|compare)/i;
+      /(我认为|我觉得|我的判断|假设|如果|假如|为什么|边界|反例|不对|但是|不过|其实|修正|约束|条件|优先|对比|标准|相关性|筛选|i think|my hypothesis|what if|why|however|because|constraint|criteria|compare|edge case|counterexample|trade-?off|limitation|proof sound|first guess|give me a hint|without the full)/i;
+    const interactiveRe =
+      /(不对|不太对|但是|不过|边界|反例|权衡|\bhowever\b|\bedge case|\bcounterexample|\btrade-?off|\blimitation|\bproof sound)/i;
 
     let emaA = null;
     let emaB = null;
@@ -287,6 +289,7 @@
       const clean = t.text.trim();
       const isRoutine = b1Re.test(clean) && !b3Re.test(clean);
       const hasPos = posRe.test(clean);
+      const hasInter = interactiveRe.test(clean);
       const hasB3 = b3Re.test(clean) || shortPasRe.test(clean);
       const hasB2 = b2Re.test(clean);
 
@@ -295,25 +298,25 @@
       const sigs = [];
 
       if (isRoutine) {
-        e_t = 62.5;
+        e_t = 37.5;
         o_t = 50.0;
-        sigs.push('=C1 外在事务负荷卸载（免打扰豁免）');
+        sigs.push('=C1 Extraneous Support (37.5% × 50.0%)');
       } else if (hasB3 && !hasPos) {
         e_t = 12.5;
         o_t = 83.3;
-        sigs.push('-ICAP 被动接收 (12.5%) × 内在核心卸载 (83.3%)');
-      } else if (hasPos && clean.length >= 45) {
+        sigs.push('-Passive Receiving (12.5%) × Intrinsic Offload (83.3%)');
+      } else if (hasInter || (hasPos && clean.length >= 90 && hasB2)) {
         e_t = 87.5;
-        o_t = hasB2 ? 50.0 : 16.7;
-        sigs.push('+ICAP 交互共创推演 (87.5%)');
+        o_t = hasB2 ? 83.3 : 16.7;
+        sigs.push('+Interactive Critique / Synthesis (87.5%)');
       } else if (hasPos) {
         e_t = 62.5;
         o_t = hasB2 ? 50.0 : 16.7;
-        sigs.push('+ICAP 生成性自我建构 (62.5%)');
+        sigs.push('+Constructive Reasoning (62.5%)');
       } else if (hasB2) {
         e_t = 37.5;
         o_t = 50.0;
-        sigs.push('⇄外在检索整合卸载 (50.0%)');
+        sigs.push('⇄Extraneous Lookup / Synthesis (50.0%)');
       }
 
       emaA = emaA === null ? e_t : 0.4 * emaA + 0.6 * e_t;
@@ -360,11 +363,12 @@
       quadrantShort = '过度依赖风险';
     }
 
+    const minTurnsNeeded = taskTier === 'C3' ? 1 : 2;
     const shouldNudge =
       !state.muted &&
       taskTier !== 'C1' &&
       quadrant === 'over_reliance' &&
-      userTurns.length >= 2 &&
+      userTurns.length >= minTurnsNeeded &&
       engagementScore <= 50.0 &&
       offloadingScore >= 66.7 &&
       userTurns.length - state.lastNudgeTurn >= 3;
@@ -1259,7 +1263,10 @@
     render();
   });
 
+  let evalSeq = 0;
+
   async function evaluateNow(force = false) {
+    const mySeq = ++evalSeq;
     const allTurns = extractTurns();
     if (allTurns.length < state.resetOffset) {
       state.resetOffset = 0;
@@ -1294,6 +1301,8 @@
         result = null;
       }
     }
+
+    if (mySeq !== evalSeq) return;
 
     if (!result) {
       result = localFallbackAnalyze(turns);
@@ -1359,6 +1368,7 @@
   }
 
   let debounceTimer = null;
+  let sandboxTimer = null;
   const observer = new MutationObserver(() => {
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => evaluateNow(false), 450);
@@ -1374,6 +1384,25 @@
   themeObserver.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-theme', 'data-mode', 'class'],
+  });
+
+  window.addEventListener('thinkmirror:sandbox-reset', () => {
+    clearTimeout(debounceTimer);
+    clearTimeout(sandboxTimer);
+    state.capturedPrompts = [];
+    state.lastCapturedAt = 0;
+    state.resetOffset = 0;
+    state.lastTurnHash = '';
+    state.lastNudgeTurn = -999;
+    state.activeNudgeTurn = -999;
+    state.nudgeDismissedAtTurn = -999;
+    evaluateNow(true);
+  });
+
+  window.addEventListener('thinkmirror:sandbox-updated', () => {
+    clearTimeout(debounceTimer);
+    clearTimeout(sandboxTimer);
+    sandboxTimer = setTimeout(() => evaluateNow(true), 25);
   });
 
   render();
