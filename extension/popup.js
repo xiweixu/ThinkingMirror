@@ -17,11 +17,10 @@ const POPUP_I18N = {
     subtitle: 'Zero-config local mirror tracking Brain Work % × AI Offload % in real time. No API key required.',
     checkingTab: 'Checking active tab…',
     defaultDesc: 'Automatically shows the mirror capsule in the bottom-right corner on ChatGPT, Claude, Gemini, DeepSeek, Copilot, and more.',
-    openSandbox: '🧪 Built-in Sandbox',
     sysPageTitle: 'Browser System Page (Protected by Chrome)',
     sysPageBadge: 'System Page',
-    sysPageDesc: 'Chrome blocks extensions on chrome:// settings pages. Click "🧪 Built-in Sandbox" or switch to ChatGPT / Claude to try it live!',
-    sysPageBtn: '🧪 Try Live Sandbox',
+    sysPageDesc: 'Chrome blocks extensions on chrome:// internal pages. Switch to ChatGPT, Claude, Gemini, or DeepSeek to see ThinkingMirror live.',
+    sysPageBtn: '↗ Open ChatGPT',
     mountedTitle: 'Connected to Active Tab',
     turnsUnit: (n, eng) => `${n} turn${n === 1 ? '' : 's'} · ${eng}`,
     mountedDesc: (q) => `Status: ${q} (click below to expand Screen 2 in the bottom-right corner)`,
@@ -30,7 +29,7 @@ const POPUP_I18N = {
     unmountedBadge: 'Ready to Mount',
     unmountedDesc: 'No page refresh needed — click below to inject the ThinkingMirror capsule onto this tab immediately.',
     unmountedBtn: '⚡ Open Mirror on Tab',
-    fallbackTitle: 'Click below to open Mirror or Live Sandbox',
+    fallbackTitle: 'Open Mirror on an AI Chatbot Tab',
     goalTitle: '🎯 Learning / Task Goal Profile (G)',
     optStem: 'STEM & Technical Courses (Translation = C1 Exempt)',
     optLang: 'Language & Academic Writing (Translation = C3 Core)',
@@ -45,7 +44,7 @@ const POPUP_I18N = {
     saveBtn: 'Save Settings (Syncs Live to Open Tabs)',
     openedToast: '✅ Expanded ThinkingMirror panel in bottom-right corner',
     injectedToast: '✅ Mounted and expanded ThinkingMirror on this tab!',
-    blockedToast: 'Restricted page — opening Built-in Sandbox…',
+    blockedToast: 'Restricted page — switch to a supported AI chatbot tab (e.g., ChatGPT, Claude, Gemini).',
     savedToast: '✅ Settings saved and synced live',
     quadMap: {
       warm_empty: 'Waiting for first message',
@@ -60,11 +59,10 @@ const POPUP_I18N = {
     subtitle: '零配置本地实时评估「大脑出力 % × AI 代劳 %」，无需填写 API Key 即可直接使用。',
     checkingTab: '正在检测当前标签页…',
     defaultDesc: '在 ChatGPT / Claude / Gemini / DeepSeek / Copilot 等网页右下角自动显示悬浮胶囊。',
-    openSandbox: '🧪 打开内置演练场',
     sysPageTitle: '当前为浏览器系统页（受 Chrome 安全限制）',
     sysPageBadge: '系统保护页',
-    sysPageDesc: 'Chrome 禁止任何扩展在 chrome:// 系统设置页注入界面。请点击右侧「🧪 打开内置演练场」或切换到 ChatGPT / Claude 标签页体验！',
-    sysPageBtn: '🧪 去演练场实测',
+    sysPageDesc: 'Chrome 禁止扩展在 chrome:// 系统页注入界面。请切换到 ChatGPT / Claude / Gemini / DeepSeek 标签页体验！',
+    sysPageBtn: '↗ 打开 ChatGPT',
     mountedTitle: '已挂载至当前标签页',
     turnsUnit: (n, eng) => `${n} 轮 · ${eng}`,
     mountedDesc: (q) => `当前状态：${q}（点击下方按钮可直接展开右下角详情面板）`,
@@ -73,7 +71,7 @@ const POPUP_I18N = {
     unmountedBadge: '待唤起',
     unmountedDesc: '无需刷新网页，直接点击下方「⚡ 在当前页唤起胶囊」即可立即注入并显示右下角思镜胶囊。',
     unmountedBtn: '⚡ 在当前页唤起胶囊',
-    fallbackTitle: '点击下方按钮唤起胶囊或打开演练场',
+    fallbackTitle: '在支持的 AI 对话标签页中唤起胶囊',
     goalTitle: '🎯 学习/协作目标语境 (Goal Profile G)',
     optStem: 'STEM / 编程与学科课程（翻译属 C1 免打扰）',
     optLang: '外语习得与学术写作课（段落翻译升为 C3）',
@@ -88,7 +86,7 @@ const POPUP_I18N = {
     saveBtn: '保存设置（立即同步至已打开网页）',
     openedToast: '✅ 已在页面右下角展开并高亮思镜面板',
     injectedToast: '✅ 已成功挂载并展开页面右下角思镜胶囊！',
-    blockedToast: '提示：该页面禁止注入，正在为您打开内置演练场…',
+    blockedToast: '提示：该页面受限，请切换到 ChatGPT / Claude / Gemini 等支持的 AI 对话网页。',
     savedToast: '✅ 设置已保存并实时同步',
     quadMap: {
       warm_empty: '等待发送首条对话',
@@ -112,7 +110,6 @@ function applyStaticLabels() {
   document.documentElement.lang = 'en';
   document.getElementById('popupBrandTitle').textContent = t.brandTitle;
   document.getElementById('popupSubtitle').textContent = t.subtitle;
-  document.getElementById('openSandboxBtn').textContent = t.openSandbox;
   document.getElementById('goalTitle').textContent = t.goalTitle;
   document.getElementById('optStem').textContent = t.optStem;
   document.getElementById('optLang').textContent = t.optLang;
@@ -140,7 +137,7 @@ async function refreshTabStatus() {
     currentTab = tab || null;
     const url = tab?.url || '';
 
-    if (!tab?.id || /^(chrome|edge|about|chrome-extension:\/\/(?!.*sandbox\.html)|https:\/\/chromewebstore\.google\.com)/i.test(url)) {
+    if (!tab?.id || /^(chrome|edge|about|chrome-extension:\/\/|https:\/\/chromewebstore\.google\.com)/i.test(url)) {
       dot.classList.add('warn');
       titleEl.textContent = t.sysPageTitle;
       badgeEl.textContent = t.sysPageBadge;
@@ -188,8 +185,8 @@ async function load() {
 document.getElementById('activateTabBtn').addEventListener('click', async () => {
   const t = tr();
   const status = document.getElementById('status');
-  if (!currentTab?.id || /^(chrome|edge|about):/i.test(currentTab.url || '')) {
-    await chrome.tabs.create({ url: chrome.runtime.getURL('sandbox.html') });
+  if (!currentTab?.id || /^(chrome|edge|about|chrome-extension:\/\/|https:\/\/chromewebstore\.google\.com)/i.test(currentTab.url || '')) {
+    await chrome.tabs.create({ url: 'https://chatgpt.com/' });
     window.close();
     return;
   }
@@ -215,13 +212,7 @@ document.getElementById('activateTabBtn').addEventListener('click', async () => 
     await refreshTabStatus();
   } else {
     status.textContent = t.blockedToast;
-    await chrome.tabs.create({ url: chrome.runtime.getURL('sandbox.html') });
   }
-});
-
-document.getElementById('openSandboxBtn').addEventListener('click', async () => {
-  await chrome.tabs.create({ url: chrome.runtime.getURL('sandbox.html') });
-  window.close();
 });
 
 document.getElementById('saveBtn').addEventListener('click', async () => {
